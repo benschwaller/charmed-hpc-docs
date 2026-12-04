@@ -35,8 +35,6 @@ The `lustre-server` charm implements the `filesystem` endpoint, providing compat
 
 For instructions on deploying the `lustre-server` charm and integrating with client nodes using the `filesystem-client` charm, see {ref}`howto-deploy-filesystem-lustre`.
 
-To integrate with a Lustre filesystem that is not managed by Juju, the [`lustre-server-proxy`](https://charmhub.io/lustre-server-proxy) charm exposes an external Lustre filesystem to `filesystem-client` using the same `filesystem` endpoint. See {ref}`howto-deploy-filesystem-use-existing`.
-
 ### Package installation
 
 The Lustre server packages are installed from a PPA maintained by the Ubuntu HPC team located at [`ppa:ubuntu-hpc/lustre-2.17`](https://launchpad.net/~ubuntu-hpc/+archive/ubuntu/lustre-2.17) and containing the latest stable release supported by the charm. Setup of the PPA and package install are handled automatically by the charm during its `install` hook.

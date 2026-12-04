@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: Choose and deploy a shared filesystem for a Charmed HPC cluster, either by integrating an existing NFS, CephFS, or Lustre server through a proxy charm, or by deploying Lustre or CephFS with Juju.
+    description: Choose and deploy a shared filesystem for a Charmed HPC cluster, either by integrating an existing NFS or CephFS server through a proxy charm, or by deploying Lustre or CephFS with Juju.
 ---
 
 (howto-deploy-filesystem)=
@@ -12,8 +12,8 @@ directories and scratch space, across login and compute nodes. Compute nodes mou
 with the [`filesystem-client`](https://charmhub.io/filesystem-client) charm, regardless of which
 filesystem is used or how it is provided.
 
-Detailed steps for integrating a filesystem you already operate, and for deploying a new filesystem
-with Juju.
+Detailed steps for integrating an existing NFS or CephFS filesystem, and for deploying Lustre or
+CephFS with Juju.
 
 ## Choosing an approach
 
@@ -23,9 +23,9 @@ with Juju.
 
 * - Use case & requirements
   - Recommended approach
-* - __Existing storage__ : Your cluster must use an NFS, CephFS, or Lustre filesystem that already
-    exists and is not managed by Juju, such as a storage appliance, a cloud provider's managed
-    filesystem service, or a separately administered site filesystem.
+* - __Existing storage__ : Your cluster must use an NFS or CephFS filesystem that already exists and
+    is not managed by Juju, such as a cloud provider's managed filesystem service or a separately
+    administered site filesystem.
   - {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>`
 * - __New parallel filesystem__ : Your cluster requires high-throughput, scalable storage for
     data-intensive workloads, and you want Juju to deploy and manage the filesystem servers.

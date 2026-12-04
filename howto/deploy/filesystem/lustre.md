@@ -15,9 +15,6 @@ cluster using the `lustre-server` charm, and integrate it with compute nodes via
 
 For an explanation on Lustre, how it's provided by the `lustre-server` charm in Charmed HPC, and related terminology, see the {ref}`Lustre explanation page <explanation-lustre>`.
 
-To integrate with a Lustre filesystem that is **not** managed by Juju, such as a storage appliance,
-see {ref}`howto-deploy-filesystem-use-existing` instead, which uses the `lustre-server-proxy`
-charm.
 
 ## Prerequisites
 
@@ -257,5 +254,5 @@ Confirm the output resembles the example above, indicating that the client can a
 
 - {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>` if your workloads require general-purpose
   shared storage in addition to a parallel filesystem.
-- {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>` to integrate a Lustre
-  filesystem that is not managed by Juju.
+- {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>` to integrate an NFS or
+  CephFS filesystem that is not managed by Juju.

@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: Learn how to integrate an existing NFS, CephFS, or Lustre filesystem with a Charmed HPC cluster using the nfs-server-proxy, cephfs-server-proxy, and lustre-server-proxy charms.
+    description: Learn how to integrate an existing NFS or CephFS filesystem with a Charmed HPC cluster using the nfs-server-proxy and cephfs-server-proxy charms.
 relatedlinks: "[filesystem-charms&#32;repository](https://github.com/canonical/filesystem-charms)"
 ---
 
@@ -10,7 +10,7 @@ relatedlinks: "[filesystem-charms&#32;repository](https://github.com/canonical/f
 
 Charmed HPC allows automatic integration with shared filesystems using the
 [filesystem-client](https://charmhub.io/filesystem-client) charm. This how-to guide shows you how to
-deploy `filesystem-client` to integrate with externally managed shared filesystems.
+deploy `filesystem-client` to integrate with externally managed NFS and CephFS shared filesystems.
 
 If you want Juju to deploy and manage the filesystem servers themselves, see
 {ref}`howto-deploy-filesystem-lustre` or {ref}`howto-deploy-filesystem-cephfs` instead.
@@ -415,145 +415,6 @@ terraform -chdir=cephfs-server-proxy apply -auto-approve
 
 ::::::
 
-::::::{tab-item} Lustre
-
-Lustre is an open source parallel distributed filesystem designed for high-performance computing.
-For an explanation of Lustre and its terminology, see the
-{ref}`Lustre explanation page <explanation-lustre>`.
-
-To integrate with an external Lustre filesystem, you will require:
- - An externally managed Lustre filesystem, such as a storage appliance or a separately
-   administered site filesystem.
- - The list of MGS NIDs (LNet network identifiers) for the filesystem.
- - The name of the filesystem exported by the Lustre cluster.
-
-A NID identifies a Lustre service endpoint on an LNet network and takes the form
-`<address>@<lnet-network>`, for example `192.168.227.11@tcp1`. Obtain the MGS NIDs and the
-filesystem name from the administrator of the Lustre filesystem. On a Lustre client that already
-mounts the filesystem, both values can also be read from the existing mount: the mount source has
-the form `<mgs-nids>:/<fs-name>`, with multiple NIDs separated by colons.
-
-:::{admonition} Lustre client support and LNet configuration
-:class: important
-
-Mounting Lustre requires the `enable-lustre=true` configuration on `filesystem-client`, which
-installs the Lustre client packages and configures LNet. Without it, `filesystem-client` blocks with
-the message `mounting a lustre filesystem requires setting the 'enable-lustre' config to true`.
-
-`filesystem-client` must also be able to reach the external filesystem over a common LNet network.
-By default it configures a `tcp` network on the interface providing the default route, and an
-`o2ib` network on any detected RDMA interfaces. If the external filesystem's NIDs use an LNet
-network that auto-detection does not produce, such as `tcp1` or `o2ib1`, set the `lnet-networks`
-configuration option to match. See {ref}`explanation-lustre-lnet-configuration` for the syntax and
-for how to determine a compatible configuration.
-:::
-
-Having collected all the required information, you can deploy the `lustre-server-proxy` charm to
-expose the externally managed Lustre filesystem inside a Juju model.
-
-:::::{tab-set}
-
-::::{tab-item} CLI
-:sync: cli
-
-:::{code-block} shell
-juju deploy lustre-server-proxy \
-  --base ubuntu@26.04 \
-  --channel latest/edge \
-  --config mgs-nids="<MGS NIDs>" \
-  --config fs-name=<filesystem name>
-:::
-
-The `mgs-nids` configuration takes a space-separated list of NIDs. For example, for a filesystem
-named `lustrefs` with two MGS NIDs:
-
-:::{code-block} shell
-juju deploy lustre-server-proxy \
-  --base ubuntu@26.04 \
-  --channel latest/edge \
-  --config mgs-nids="192.168.227.11@tcp1 192.168.227.12@tcp1" \
-  --config fs-name=lustrefs
-:::
-
-The charm reports `No configured mgs-nids` or `No configured fs-name` until both options are set.
-
-::::
-
-::::{tab-item} Terraform
-:sync: terraform
-
-First, create the Terraform configuration file _{{ lustre_server_proxy_tf_file }}_ using
-`mkdir`{l=shell} and `touch`{l=shell}:
-
-:::{code-block} shell
-mkdir lustre-server-proxy
-touch lustre-server-proxy/main.tf
-:::
-
-Now open _{{ lustre_server_proxy_tf_file }}_ in a text editor and add the Juju Terraform provider to
-your configuration:
-
-:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server-proxy.tf
-:caption: {{ lustre_server_proxy_tf_file }}
-:language: terraform
-:lines: 1-8
-:::
-
-Next, add a reference to the existing Juju model containing your Slurm cluster:
-
-:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server-proxy.tf
-:caption: {{ lustre_server_proxy_tf_file }}
-:language: terraform
-:lines: 10-13
-:::
-
-Now add the `lustre-server-proxy` module, setting `mgs-nids` to a space-separated list of the MGS
-NIDs and `fs-name` to the name of the exported filesystem:
-
-:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server-proxy.tf
-:caption: {{ lustre_server_proxy_tf_file }}
-:language: terraform
-:lines: 15-25
-:::
-
-Then add the `filesystem-client` module, setting `mountpoint` to the path that the filesystem will
-be mounted onto and `enable-lustre` to `true`:
-
-:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server-proxy.tf
-:caption: {{ lustre_server_proxy_tf_file }}
-:language: terraform
-:lines: 27-37
-:::
-
-Finally, integrate `filesystem-client` with the proxy charm on the `filesystem` endpoint:
-
-:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server-proxy.tf
-:caption: {{ lustre_server_proxy_tf_file }}
-:language: terraform
-:lines: 39-51
-:::
-
-You can expand the dropdown below to see the full Terraform configuration file before applying it.
-Now use the `terraform`{l=shell} command to apply your configuration:
-
-:::{code-block} shell
-terraform -chdir=lustre-server-proxy init
-terraform -chdir=lustre-server-proxy apply -auto-approve
-:::
-
-:::{dropdown} Full _{{ lustre_server_proxy_tf_file }}_ Terraform configuration file
-:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server-proxy.tf
-:caption: {{ lustre_server_proxy_tf_file }}
-:language: terraform
-:::
-:::
-
-::::
-
-:::::
-
-::::::
-
 :::::::
 
 
@@ -570,16 +431,6 @@ juju deploy filesystem-client \
 :::
 
 The `mountpoint` configuration represents the path that the filesystem will be mounted onto.
-
-When integrating with an external Lustre filesystem, also set `enable-lustre=true`:
-
-:::{code-block} shell
-juju deploy filesystem-client \
-  --base ubuntu@26.04 \
-  --channel latest/stable \
-  --config mountpoint=/scratch \
-  --config enable-lustre=true
-:::
 
 :::{include} /reuse/howto/deploy/filesystem/one-filesystem-per-client-note.txt
 :::
@@ -610,6 +461,6 @@ juju ssh slurmd/1 -- stat /scratch/script.py
 ## Next steps
 
 - {ref}`Deploy Lustre <howto-deploy-filesystem-lustre>` to have Juju deploy and manage a Lustre
-  filesystem instead of integrating an existing one.
+  parallel filesystem for your cluster.
 - {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>` to have Juju deploy and manage a Ceph
   cluster instead of integrating an existing one.
