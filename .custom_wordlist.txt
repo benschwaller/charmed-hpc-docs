@@ -141,6 +141,9 @@ LNet
 MicroCeph
 NFS
 nfs
+NFSv
+NID
+NIDs
 OSSes
 OSTs
 userinfo

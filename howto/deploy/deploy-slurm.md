@@ -193,7 +193,7 @@ Machine  State    Address         Inst id        Base          AZ  Message
 The `slurmctld` charm optionally supports [high availability (HA)](explanation-high-availability)
 through the native functionality provided by Slurm. This functionality requires a
 low-latency shared filesystem; follow the instructions in the
-[Deploy a shared filesystem](howto-deploy-deploy-shared-filesystem) section to deploy a shared filesystem.
+[Filesystems](howto-deploy-filesystem) section to set up a shared filesystem.
 
 :::{admonition} Choosing a shared filesystem
 :class: warning
@@ -418,9 +418,9 @@ slurmd       up   infinite     10   idle slurmd-[0-9]
 
 ## Next steps
 
-Now that Slurm is deployed, you can deploy the shared filesystem of your Charmed HPC cluster:
+Now that Slurm is deployed, you can set up the shared filesystem of your Charmed HPC cluster:
 
-- {ref}`howto-deploy-deploy-shared-filesystem`
+- {ref}`howto-deploy-filesystem`
 
 For more information on the charms deployed in this guide and how they are managed, see their
 Charmhub pages: 

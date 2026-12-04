@@ -2,9 +2,10 @@
 myst:
   html_meta:
     description: Learn how to deploy Lustre storage in a Charmed HPC cluster with the lustre-server and filesystem-client charms, configure LNet and storage, and mount it on compute nodes.
-relatedlinks: "[Lustre&#32;wiki](https://wiki.lustre.org/), [Lustre&#32;manual](https://doc.lustre.org/lustre_manual.xhtml), [filesystem-charms&#32;repository](https://github.com/canonical/filesystem-charms)"
+relatedlinks: "[Lustre&#32;wiki](https://wiki.lustre.org/), [Lustre&#32;manual](https://doc.lustre.org/lustre_manual.xhtml), [lustre-server-operator&#32;repository](https://github.com/canonical/lustre-server-operator)"
 ---
 
+(howto-deploy-filesystem-lustre)=
 (howto-deploy-deploy-lustre)=
 # How to deploy Lustre
 
@@ -14,10 +15,15 @@ cluster using the `lustre-server` charm, and integrate it with compute nodes via
 
 For an explanation on Lustre, how it's provided by the `lustre-server` charm in Charmed HPC, and related terminology, see the {ref}`Lustre explanation page <explanation-lustre>`.
 
+To integrate with a Lustre filesystem that is **not** managed by Juju, such as a storage appliance,
+see {ref}`howto-deploy-filesystem-use-existing` instead, which uses the `lustre-server-proxy`
+charm.
+
 ## Prerequisites
 
 - The [Juju CLI client](https://documentation.ubuntu.com/juju/latest/user/howto/manage-juju/) installed on your machine.
 - Secure boot **disabled** on target machines, as the charm builds DKMS kernel modules.
+- _Optional_: If you're using Terraform, then the [Juju Terraform provider](https://canonical.com/juju/docs/terraform-provider-juju/2.3/).
 
 (howto-deploy-deploy-lustre-server)=
 ## Deploy the `lustre-server` charm
@@ -54,6 +60,90 @@ juju add-storage lustre-server/1 ost=loop,6,1G
 creating six 1GB volumes for `ost`.
 
 Repeat the `juju add-storage` command for each additional unit that should act as an OSS.
+
+(howto-deploy-deploy-lustre-terraform)=
+### Deploy with Terraform
+
+A Terraform module for `lustre-server` is available in the
+[`lustre-server-operator`](https://github.com/canonical/lustre-server-operator/tree/main/terraform)
+repository, and can be used in place of the `juju deploy`{l=shell} command above.
+
+First, create the Terraform configuration file _{{ lustre_tf_file }}_ using `mkdir`{l=shell} and
+`touch`{l=shell}:
+
+:::{code-block} shell
+mkdir lustre
+touch lustre/main.tf
+:::
+
+Now open _{{ lustre_tf_file }}_ in a text editor and add the Juju Terraform provider to your
+configuration:
+
+:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server.tf
+:caption: {{ lustre_tf_file }}
+:language: terraform
+:lines: 1-8
+:::
+
+Next, add a reference to the existing Juju model containing your Slurm cluster:
+
+:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server.tf
+:caption: {{ lustre_tf_file }}
+:language: terraform
+:lines: 10-13
+:::
+
+Now add the `lustre-server` module, setting `units` to the total number of units (MGS+MDS and OSS):
+
+:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server.tf
+:caption: {{ lustre_tf_file }}
+:language: terraform
+:lines: 15-21
+:::
+
+To deploy with a custom LNet configuration, add `lnet-networks` to a `config` map on the module. See
+{ref}`howto-deploy-deploy-lustre-custom-lnet` below.
+
+Then add the `filesystem-client` module, setting `mountpoint` to the desired Lustre mount path and
+`enable-lustre` to `true`:
+
+:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server.tf
+:caption: {{ lustre_tf_file }}
+:language: terraform
+:lines: 23-33
+:::
+
+Finally, integrate `filesystem-client` with `lustre-server` on the `filesystem` endpoint:
+
+:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server.tf
+:caption: {{ lustre_tf_file }}
+:language: terraform
+:lines: 35-46
+:::
+
+You can expand the dropdown below to see the full Terraform configuration file before applying it.
+Now use the `terraform`{l=shell} command to apply your configuration:
+
+:::{code-block} shell
+terraform -chdir=lustre init
+terraform -chdir=lustre apply -auto-approve
+:::
+
+:::{dropdown} Full _{{ lustre_tf_file }}_ Terraform configuration file
+:::{literalinclude} /reuse/howto/deploy/filesystem/lustre-server.tf
+:caption: {{ lustre_tf_file }}
+:language: terraform
+:::
+:::
+
+:::{admonition} Storage must still be attached with the Juju CLI
+:class: important
+
+The `lustre-server` Terraform module does not attach storage, and unit roles are determined by
+storage attachment. After applying the configuration, assign the unit roles using the
+`juju add-storage`{l=shell} commands shown above, otherwise no unit takes the MGS+MDS or OSS role
+and the filesystem is never created.
+:::
 
 (howto-deploy-deploy-lustre-custom-lnet)=
 ### Deploy with custom LNet configuration
@@ -92,6 +182,12 @@ Then integrate with the `lustre-server` application on the `filesystem` endpoint
 
 :::{code-block} shell
 juju integrate filesystem-client:filesystem lustre-server:filesystem
+:::
+
+:::{include} /reuse/howto/deploy/filesystem/one-filesystem-per-client-note.txt
+:::
+
+:::{include} /reuse/howto/deploy/filesystem/lxd-container-warning.txt
 :::
 
 Now integrate any deployed primary charm with the `filesystem-client` on the `juju-info` endpoint to
@@ -156,3 +252,10 @@ lmm_stripe_offset: 1
 :::
 
 Confirm the output resembles the example above, indicating that the client can access the Lustre filesystem and communicate with its metadata and storage services. For further Lustre administration commands, refer to the [Lustre Operations Manual - Part III. Administering Lustre](https://doc.lustre.org/lustre_manual.xhtml#part3).
+
+## Next steps
+
+- {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>` if your workloads require general-purpose
+  shared storage in addition to a parallel filesystem.
+- {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>` to integrate a Lustre
+  filesystem that is not managed by Juju.

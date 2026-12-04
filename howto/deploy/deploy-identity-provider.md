@@ -972,7 +972,7 @@ set a user's public SSH keys in Authentik.
 ## Next Steps
 
 Now that you have {ref}`deployed Slurm <howto-deploy-deploy-slurm>`, 
-{ref}`deployed a shared filesystem <howto-deploy-deploy-shared-filesystem>`, and deployed an 
+{ref}`set up a filesystem <howto-deploy-filesystem>`, and deployed an 
 identity provider, you have completed the deployment of your Charmed HPC cluster.
 
 You can now start exploring the {ref}`howto-integrate-index` section for further information

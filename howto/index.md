@@ -11,8 +11,9 @@ Detailed steps for key operations and common tasks when working with Charmed HPC
 ## Deployment
 
 - {ref}`Deploy Slurm <howto-deploy-deploy-slurm>`
-- {ref}`Deploy Lustre <howto-deploy-deploy-lustre>`
-- {ref}`Deploy a shared filesystem <howto-deploy-deploy-shared-filesystem>`
+- {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>`
+- {ref}`Deploy Lustre <howto-deploy-filesystem-lustre>`
+- {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>`
 - {ref}`Deploy an identity provider <howto-deploy-deploy-identity-provider>`
 
 (howto-integrate-section)=

@@ -25,8 +25,9 @@ Charmed HPC is a platform for managing high-performance computing clusters. It a
 :::{slice} Installation
 {doc}`Initialize cloud environment <howto/initialize-cloud-environment>`
 {doc}`Deploy Slurm <howto/deploy/deploy-slurm>`
-{doc}`Deploy Lustre <howto/deploy/deploy-lustre>`
-{doc}`Deploy a shared filesystem <howto/deploy/deploy-shared-filesystem>`
+{doc}`Use an existing filesystem <howto/deploy/filesystem/use-existing>`
+{doc}`Deploy Lustre <howto/deploy/filesystem/lustre>`
+{doc}`Deploy CephFS <howto/deploy/filesystem/cephfs>`
 :::
 ::::
 

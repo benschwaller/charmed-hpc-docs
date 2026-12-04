@@ -24,7 +24,7 @@ for a high-level introduction to using Apptainer on HPC clusters.
 To successfully use Apptainer on your Charmed HPC cluster, you will at least need:
 
 - A [deployed Slurm cluster](#howto-deploy-deploy-slurm).
-- A [deployed shared filesystem](#howto-deploy-deploy-shared-filesystem).
+- A [shared filesystem](#howto-deploy-filesystem) available to your cluster.
 - An [active Apptainer integration](#howto-manage-integrate-with-apptainer).
 
 Once you have verified that Apptainer is integrated with your Charmed HPC, refer

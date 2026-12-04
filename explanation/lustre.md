@@ -33,7 +33,9 @@ Lustre can be integrated into a Charmed HPC deployment using the [`lustre-server
 
 The `lustre-server` charm implements the `filesystem` endpoint, providing compatibility with the [`filesystem-client`](https://charmhub.io/filesystem-client) charm. Clients mount the Lustre filesystem by integrating a deployed `filesystem-client` with the `lustre-server` via Juju.
 
-For instructions on deploying the `lustre-server` charm and integrating with client nodes using the `filesystem-client` charm, see {ref}`howto-deploy-deploy-lustre`.
+For instructions on deploying the `lustre-server` charm and integrating with client nodes using the `filesystem-client` charm, see {ref}`howto-deploy-filesystem-lustre`.
+
+To integrate with a Lustre filesystem that is not managed by Juju, the [`lustre-server-proxy`](https://charmhub.io/lustre-server-proxy) charm exposes an external Lustre filesystem to `filesystem-client` using the same `filesystem` endpoint. See {ref}`howto-deploy-filesystem-use-existing`.
 
 ### Package installation
 

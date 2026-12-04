@@ -1,0 +1,20 @@
+:::{admonition} Mounting filesystems on LXD
+:class: warning
+
+`filesystem-client` cannot mount filesystems inside LXD system containers, and blocks with the
+message `Cannot mount filesystems on LXD containers` if deployed to one.
+
+If your backing cloud is LXD, pass the constraint `"virt-type=virtual-machine"`{l=shell} to the
+principal charms that `filesystem-client` is integrated with, so that the filesystem is mounted on
+virtual machines instead of system containers:
+
+:::{code-block} shell
+juju deploy slurmd \
+  --base ubuntu@26.04 \
+  --channel 25.11/stable \
+  --constraints="virt-type=virtual-machine"
+:::
+
+See the {ref}`Deploy Slurm on LXD <deploy-slurm-lxd>` section for the full set of constraints
+required when deploying a Charmed HPC cluster on LXD.
+:::
