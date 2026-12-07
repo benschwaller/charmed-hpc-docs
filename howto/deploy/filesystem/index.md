@@ -1,19 +1,16 @@
 ---
 myst:
   html_meta:
-    description: Choose and deploy a shared filesystem for a Charmed HPC cluster, either by integrating an existing NFS or CephFS server through a proxy charm, or by deploying Lustre or CephFS with Juju.
+    description: Deploy shared storage for a Charmed HPC cluster by integrating an existing NFS or CephFS server, or by deploying your own Lustre or CephFS filesystem with Juju.
 ---
 
 (howto-deploy-filesystem)=
-# Filesystems
+# Deploy Filesystems
 
 Charmed HPC clusters use a shared filesystem to provide common storage, such as user home
-directories and scratch space, across login and compute nodes. Compute nodes mount the filesystem
-with the [`filesystem-client`](https://charmhub.io/filesystem-client) charm, regardless of which
-filesystem is used or how it is provided.
-
-Detailed steps for integrating an existing NFS or CephFS filesystem, and for deploying Lustre or
-CephFS with Juju.
+directories and scratch space, across login and compute nodes. This section shows you how to set up shared storage for your cluster, either by deploying a new
+Lustre or CephFS filesystem with Juju or by integrating an existing NFS or CephFS filesystem
+through a proxy charm.
 
 ## Choosing an approach
 
@@ -23,16 +20,13 @@ CephFS with Juju.
 
 * - Use case & requirements
   - Recommended approach
-* - __Existing storage__ : Your cluster must use an NFS or CephFS filesystem that already exists and
-    is not managed by Juju, such as a cloud provider's managed filesystem service or a separately
+* - __Existing storage__ : You want to use an existing NFS or CephFS filesystem that is not managed by Juju, such as a cloud provider's managed filesystem service or a separately
     administered site filesystem.
   - {ref}`Integrate an existing filesystem <howto-deploy-filesystem-integrate-existing>`
-* - __New parallel filesystem__ : Your cluster requires high-throughput, scalable storage for
-    data-intensive workloads, and you want Juju to deploy and manage the filesystem servers.
-  - {ref}`Deploy Lustre <howto-deploy-filesystem-lustre>`
-* - __New general-purpose filesystem__ : Your cluster requires general-purpose shared storage, and
-    you want Juju to deploy and manage the filesystem servers.
-  - {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>`
+* - __New filesystem__ : You want Juju to deploy and manage the filesystem servers. Choose Lustre
+    for high-throughput, scalable storage for data-intensive workloads, or CephFS for
+    general-purpose shared storage.
+  - {ref}`Deploy your own filesystem <howto-deploy-filesystem-deploy-own>`
 
 :::
 
@@ -51,18 +45,11 @@ I/O-intensive jobs cannot affect controller responsiveness. See
 {ref}`howto-manage-single-slurmctld-to-high-availability`.
 :::
 
-## Guides
-
-- {ref}`Integrate an existing filesystem <howto-deploy-filesystem-integrate-existing>`
-- {ref}`Deploy Lustre <howto-deploy-filesystem-lustre>`
-- {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>`
-
 :::{toctree}
 :titlesonly:
 :maxdepth: 1
 :hidden:
 
 Integrate an existing filesystem <integrate-existing>
-Deploy Lustre <lustre>
-Deploy CephFS <cephfs>
+Deploy your own filesystem <deploy-own>
 :::

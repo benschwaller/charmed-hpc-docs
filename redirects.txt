@@ -21,7 +21,10 @@ howto/setup/deploy-shared-filesystem/ howto/deploy/filesystem/integrate-existing
 howto/setup/deploy-identity-provider/ howto/deploy/deploy-identity-provider/
 
 howto/deploy/deploy-shared-filesystem/ howto/deploy/filesystem/integrate-existing/
-howto/deploy/deploy-lustre/ howto/deploy/filesystem/lustre/
+howto/deploy/deploy-lustre/ howto/deploy/filesystem/deploy-own/
+
+howto/deploy/filesystem/lustre/ howto/deploy/filesystem/deploy-own/
+howto/deploy/filesystem/cephfs/ howto/deploy/filesystem/deploy-own/
 
 howto/use/index/ howto/run-workloads/index/
 howto/use/use-apptainer/ howto/run-workloads/use-apptainer/

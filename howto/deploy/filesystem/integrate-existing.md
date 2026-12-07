@@ -8,12 +8,42 @@ relatedlinks: "[filesystem-charms&#32;repository](https://github.com/canonical/f
 (howto-deploy-filesystem-integrate-existing)=
 # How to integrate an existing filesystem
 
-Charmed HPC allows automatic integration with shared filesystems using the
-[filesystem-client](https://charmhub.io/filesystem-client) charm. This how-to guide shows you how to
-deploy `filesystem-client` to integrate with externally managed NFS and CephFS shared filesystems.
+The [`filesystem-client`](https://charmhub.io/filesystem-client) charm mounts shared filesystems on
+Charmed HPC cluster nodes. When your NFS or CephFS server is managed outside Juju, use a proxy
+charm to make the server available to `filesystem-client` through a Juju integration.
 
-If you want Juju to deploy and manage the filesystem servers themselves, see
-{ref}`howto-deploy-filesystem-lustre` or {ref}`howto-deploy-filesystem-cephfs` instead.
+This guide shows you how to deploy and configure `nfs-server-proxy` or `cephfs-server-proxy`,
+integrate the proxy with `filesystem-client`, and mount the filesystem on cluster nodes.
+
+## Why use a proxy charm?
+
+Juju charms exchange connection information through integrations. An externally managed filesystem
+server is not a Juju application, so it cannot provide the `filesystem` endpoint that
+`filesystem-client` expects.
+
+A [proxy charm](https://canonical.com/juju/docs/juju-cli/latest/reference/charm/#proxy-charm)
+represents the external server in your Juju model. You configure the proxy with the server's
+connection details, and it provides those details to `filesystem-client` through the `filesystem`
+endpoint. The external server continues to provide the storage; the proxy only supplies the
+information needed to mount it.
+
+Choose the proxy that matches your filesystem:
+
+:::{list-table}
+:header-rows: 1
+:widths: 15 30 55
+
+* - Filesystem
+  - Proxy charm
+  - Required connection information
+* - NFS
+  - [`nfs-server-proxy`](https://charmhub.io/nfs-server-proxy)
+  - Server hostname, exported path, and optionally the port.
+* - CephFS
+  - [`cephfs-server-proxy`](https://charmhub.io/cephfs-server-proxy)
+  - Cluster FSID, filesystem name and exported path, MON node hostnames, and cephx credentials.
+
+:::
 
 :::{admonition} Terraform modules available
 :class: note
@@ -28,19 +58,16 @@ cloud managed NFS server on the [`charmed-hpc-terraform`][hpc-tf] repository, wi
 
 ## Prerequisites
 
-- A [Slurm cluster](#howto-deploy-deploy-slurm).
+- A Juju model containing the application on whose units you want to mount the filesystem. The
+  examples in this guide use the `sackd` and `slurmd` applications from a
+  [Slurm cluster](#howto-deploy-deploy-slurm).
 - The [Juju CLI client](https://documentation.ubuntu.com/juju/latest/user/howto/manage-juju/) installed on your machine.
 - _Optional_: If you're using Terraform, then the [Juju Terraform provider](https://canonical.com/juju/docs/terraform-provider-juju/2.3/).
 
-## Deploy an external filesystem server
+## Deploy an NFS proxy
 
-External servers that provide a shared filesystem cannot be integrated directly. Instead,
-we can use a [proxy charm](https://canonical.com/juju/docs/juju-cli/latest/reference/charm/#proxy-charm) in order to expose
-the required information to applications managed by Juju.
-
-:::::::{tab-set}
-
-::::::{tab-item} NFS
+Use [`nfs-server-proxy`](https://charmhub.io/nfs-server-proxy) to represent an external NFS server
+in your Juju model.
 
 To integrate with an external NFS server, you will require:
 - An externally managed NFS server.
@@ -222,19 +249,20 @@ terraform -chdir=nfs-server-proxy apply -auto-approve
 
 :::::
 
-::::::
+## Deploy a CephFS proxy
 
-::::::{tab-item} CephFS
-
-CephFS is a POSIX-compliant file system interface that runs on top of a Ceph storage cluster.
+Use [`cephfs-server-proxy`](https://charmhub.io/cephfs-server-proxy) to represent an external
+CephFS filesystem in your Juju model. CephFS is a POSIX-compliant file system interface that runs
+on top of a Ceph storage cluster.
 
 To integrate with an external CephFS share, you will require:
- - The unique identifier of the cluster (commonly known as fsid).
- - The name of the filesystem within the Ceph cluster.
- - The exported path of the filesystem.
- - The list of hostnames for MON nodes of the Ceph cluster.
- - The username with permissions to access the filesystem.
- - The cephx key for the username.
+
+- The unique identifier of the cluster (commonly known as the FSID).
+- The name of the filesystem within the Ceph cluster.
+- The exported path of the filesystem.
+- The list of hostnames for MON nodes of the Ceph cluster.
+- The username with permissions to access the filesystem.
+- The cephx key for the username.
 
 If your Ceph cluster is deployed in the same Juju model as your cluster, you do not need a proxy
 charm. See {ref}`howto-deploy-filesystem-cephfs` for how to integrate `filesystem-client` directly
@@ -413,11 +441,6 @@ terraform -chdir=cephfs-server-proxy apply -auto-approve
 
 :::::
 
-::::::
-
-:::::::
-
-
 ## Deploy the filesystem-client
 
 To add the `filesystem-client` charm, which mounts a shared filesystem to the cluster nodes:
@@ -441,14 +464,32 @@ The `mountpoint` configuration represents the path that the filesystem will be m
 :::{include} /reuse/howto/deploy/filesystem/mount-on-nodes.txt
 :::
 
-## Relate the filesystem client with the filesystem provider
+## Integrate `filesystem-client` with the proxy
 
-Every filesystem provider can be integrated with the filesystem client using the
-`filesystem` endpoint.
+After deploying the proxy and `filesystem-client`, integrate them on the `filesystem` endpoint.
+Use the command for your filesystem:
+
+:::::{tab-set}
+
+::::{tab-item} NFS
+:sync: nfs
 
 :::{code-block} shell
-juju integrate filesystem-client:filesystem <filesystem-provider>:filesystem
+juju integrate filesystem-client:filesystem nfs-server-proxy:filesystem
 :::
+
+::::
+
+::::{tab-item} CephFS
+:sync: cephfs
+
+:::{code-block} shell
+juju integrate filesystem-client:filesystem cephfs-server-proxy:filesystem
+:::
+
+::::
+
+:::::
 
 Afterwards, test that the filesystem is accessible to read and write from the `slurmd` application
 machines:
@@ -460,7 +501,5 @@ juju ssh slurmd/1 -- stat /scratch/script.py
 
 ## Next steps
 
-- {ref}`Deploy Lustre <howto-deploy-filesystem-lustre>` to have Juju deploy and manage a Lustre
-  parallel filesystem for your cluster.
-- {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>` to have Juju deploy and manage a Ceph
-  cluster instead of integrating an existing one.
+- {ref}`Deploy your own filesystem <howto-deploy-filesystem-deploy-own>` to have Juju deploy and
+  manage a Lustre or CephFS filesystem for your cluster.
