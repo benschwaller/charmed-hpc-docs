@@ -254,5 +254,5 @@ Confirm the output resembles the example above, indicating that the client can a
 
 - {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>` if your workloads require general-purpose
   shared storage in addition to a parallel filesystem.
-- {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>` to integrate an NFS or
-  CephFS filesystem that is not managed by Juju.
+- {ref}`Integrate an existing filesystem <howto-deploy-filesystem-integrate-existing>` to use an NFS
+  or CephFS filesystem that is not managed by Juju.

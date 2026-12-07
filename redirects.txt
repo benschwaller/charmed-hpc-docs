@@ -17,10 +17,10 @@
 
 howto/setup/index/ howto/deploy/index/
 howto/setup/deploy-slurm/ howto/deploy/deploy-slurm/
-howto/setup/deploy-shared-filesystem/ howto/deploy/filesystem/use-existing/
+howto/setup/deploy-shared-filesystem/ howto/deploy/filesystem/integrate-existing/
 howto/setup/deploy-identity-provider/ howto/deploy/deploy-identity-provider/
 
-howto/deploy/deploy-shared-filesystem/ howto/deploy/filesystem/use-existing/
+howto/deploy/deploy-shared-filesystem/ howto/deploy/filesystem/integrate-existing/
 howto/deploy/deploy-lustre/ howto/deploy/filesystem/lustre/
 
 howto/use/index/ howto/run-workloads/index/

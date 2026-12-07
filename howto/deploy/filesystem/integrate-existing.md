@@ -5,8 +5,8 @@ myst:
 relatedlinks: "[filesystem-charms&#32;repository](https://github.com/canonical/filesystem-charms)"
 ---
 
-(howto-deploy-filesystem-use-existing)=
-# How to use an existing filesystem
+(howto-deploy-filesystem-integrate-existing)=
+# How to integrate an existing filesystem
 
 Charmed HPC allows automatic integration with shared filesystems using the
 [filesystem-client](https://charmhub.io/filesystem-client) charm. This how-to guide shows you how to

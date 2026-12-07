@@ -26,7 +26,7 @@ CephFS with Juju.
 * - __Existing storage__ : Your cluster must use an NFS or CephFS filesystem that already exists and
     is not managed by Juju, such as a cloud provider's managed filesystem service or a separately
     administered site filesystem.
-  - {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>`
+  - {ref}`Integrate an existing filesystem <howto-deploy-filesystem-integrate-existing>`
 * - __New parallel filesystem__ : Your cluster requires high-throughput, scalable storage for
     data-intensive workloads, and you want Juju to deploy and manage the filesystem servers.
   - {ref}`Deploy Lustre <howto-deploy-filesystem-lustre>`
@@ -53,7 +53,7 @@ I/O-intensive jobs cannot affect controller responsiveness. See
 
 ## Guides
 
-- {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>`
+- {ref}`Integrate an existing filesystem <howto-deploy-filesystem-integrate-existing>`
 - {ref}`Deploy Lustre <howto-deploy-filesystem-lustre>`
 - {ref}`Deploy CephFS <howto-deploy-filesystem-cephfs>`
 
@@ -62,7 +62,7 @@ I/O-intensive jobs cannot affect controller responsiveness. See
 :maxdepth: 1
 :hidden:
 
-Use an existing filesystem <use-existing>
+Integrate an existing filesystem <integrate-existing>
 Deploy Lustre <lustre>
 Deploy CephFS <cephfs>
 :::

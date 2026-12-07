@@ -18,7 +18,8 @@ model as your cluster, no proxy charm is required: `filesystem-client` integrate
 `ceph-fs` charm.
 
 To integrate with a Ceph cluster that is **not** managed by Juju, see
-{ref}`howto-deploy-filesystem-use-existing` instead, which uses the `cephfs-server-proxy` charm.
+{ref}`howto-deploy-filesystem-integrate-existing` instead, which uses the `cephfs-server-proxy`
+charm.
 
 ## Prerequisites
 
@@ -198,5 +199,5 @@ juju ssh slurmd/1 -- stat /scratch/script.py
 
 - {ref}`Deploy Lustre <howto-deploy-filesystem-lustre>` if your workloads require a parallel
   filesystem for high-throughput I/O.
-- {ref}`Use an existing filesystem <howto-deploy-filesystem-use-existing>` to integrate a Ceph
+- {ref}`Integrate an existing filesystem <howto-deploy-filesystem-integrate-existing>` to use a Ceph
   cluster that is not managed by Juju.
