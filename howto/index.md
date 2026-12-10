@@ -11,8 +11,8 @@ Detailed steps for key operations and common tasks when working with Charmed HPC
 ## Deployment
 
 - {ref}`Deploy Slurm <howto-deploy-deploy-slurm>`
-- {ref}`Integrate an existing filesystem <howto-deploy-filesystem-integrate-existing>`
 - {ref}`Deploy your own filesystem <howto-deploy-filesystem-deploy-own>`
+- {ref}`Integrate an existing filesystem <howto-deploy-filesystem-integrate-existing>`
 - {ref}`Deploy an identity provider <howto-deploy-deploy-identity-provider>`
 
 (howto-integrate-section)=

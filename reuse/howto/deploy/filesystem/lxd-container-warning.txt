@@ -5,8 +5,8 @@
 message `Cannot mount filesystems on LXD containers` if deployed to one.
 
 If your backing cloud is LXD, pass the constraint `"virt-type=virtual-machine"`{l=shell} to the
-principal charms that `filesystem-client` is integrated with, so that the filesystem is mounted on
-virtual machines instead of system containers:
+principal charms that `filesystem-client` integrates with to mount the filesystem on virtual
+machines instead of system containers:
 
 :::{code-block} shell
 juju deploy slurmd \

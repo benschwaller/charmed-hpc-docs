@@ -1,7 +1,7 @@
 `filesystem-client` is a [subordinate charm](https://canonical.com/juju/docs/juju-cli/latest/reference/charm/#subordinate-charm)
-that can automatically mount any shared filesystems for the application related with it.
-In this case, we will relate it to the `sackd` and `slurmd` applications to have shared storage
-between all the login and compute nodes in the cluster:
+that can automatically mount shared filesystems for the application related to it. Integrate it
+with `sackd` and `slurmd` to provide shared storage across all login and compute nodes in the
+cluster:
 
 :::{code-block} shell
 juju integrate sackd:juju-info filesystem-client:juju-info
