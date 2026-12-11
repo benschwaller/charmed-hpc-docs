@@ -27,6 +27,10 @@ Reference data for evaluating and tuning the performance of a Charmed HPC cluste
 
 - {ref}`Benchmark results on Microsoft Azure <reference-performance>`
 
+## Juju CLI on cluster units
+
+- {ref}`reference-juju-cli`
+
 ```{filtered-toctree}
 :titlesonly:
 :maxdepth: 1
@@ -37,5 +41,6 @@ gpus
 interconnects
 monitoring/index
 Performance <performance>
+Juju CLI on cluster units <juju-cli>
 
 ```
