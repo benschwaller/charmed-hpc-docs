@@ -228,9 +228,10 @@ section. To get debug output from both, set `verbose = true` under both
 :class: warning
 
 Manually editing a charm-managed file is a stopgap: `verbose` is not exposed as a charm config
-option. The charm rewrites only the SMTP settings in `[slurm-send-mail]` and re-initializes the
-file from defaults if that section is missing, so manual edits survive charm events in current
-charm revisions. A charm update that regenerates the file would silently drop the setting.
+option. In current charm revisions, the charm reads the existing file, updates only the SMTP
+settings in `[slurm-send-mail]`, and writes the file back. Other manual edits therefore survive
+charm events only because of this read-modify-write implementation detail, not because persistence
+is guaranteed. A charm update that regenerates the file would silently drop the setting.
 :::
 
 (explanation-logging-filesystems)=
