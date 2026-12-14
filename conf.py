@@ -76,6 +76,7 @@ copyright = f"{datetime.date.today().year}"
 html_title = project + " documentation"
 
 # === CHARMED HPC CUSTOM ===
+# WARNING: version drives canonical URLs; do not use it for release display.
 version = f"{os.environ.get('READTHEDOCS_VERSION', 'local')}"
 # === END CUSTOM ===
 

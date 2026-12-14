@@ -7,6 +7,7 @@ Charmed HPC is an open source project of the [Ubuntu High-Performance Computing 
 The prerequisites, submission processes, and contribution expectations for Charmed HPC's documentation.
 
 * {ref}`Contributing to documentation <contributing-to-docs>`
+* {ref}`Publish documentation releases <contributing-documentation-releases>`
 
 ## Contributing to Charmed HPC's code
 
@@ -22,6 +23,7 @@ The contribution process, expectations, and various resources for Charmed HPC's 
 :maxdepth: 1
 
 Contributing to documentation <documentation>
+Publish documentation releases <documentation-releases>
 Contributing to code <code>
 
 :::
