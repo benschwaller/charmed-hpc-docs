@@ -6,13 +6,36 @@ Contributions to Charmed HPC's documentation are welcomed and encouraged. Please
 (doc-structure)=
 ## Documentation structure
 
-The documentation is written in the [MyST](https://mystmd.org/) flavor of the Markdown mark-up language and uses the [Diátaxis](https://diataxis.fr/) framework for content organization. The raw document files all hosted in the [Charmed HPC docs repository](https://github.com/canonical/charmed-hpc-docs) on GitHub and use the [Canonical Sphinx Stack](https://documentation.ubuntu.com/sphinx-stack/latest/) for theming, extensions, and rendering on [ReadtheDocs](https://about.readthedocs.com/). See Canonical's [MyST syntax guide](https://documentation.ubuntu.com/sphinx-stack/latest/reference/myst-syntax/) for formatting and preferred usage guidance.
+The documentation is written in the [MyST](https://mystmd.org/) flavor of the Markdown mark-up language and uses the [Diátaxis](https://diataxis.fr/) framework for content organization. The raw document files all hosted in the [Charmed HPC docs repository](https://github.com/canonical/charmed-hpc-docs) on GitHub and use the [Canonical Sphinx Stack](https://documentation.ubuntu.com/sphinx-stack/latest/) for theming, extensions, and rendering on [ReadtheDocs](https://about.readthedocs.com/). Go to Canonical's [MyST syntax guide](https://documentation.ubuntu.com/sphinx-stack/latest/reference/myst-syntax/) for formatting and preferred usage guidance.
+
+## Style conventions
+
+### Links and cross-references
+
+Use "go to" rather than "see" before links and cross-references.
+
+### Word choice
+
+Use "for each" instead of standalone "per" in prose, such as "one file for each unit". Keep
+hyphenated compound modifiers such as "per-command" and "per-domain".
+
+### Admonitions and charm configuration stopgaps
+
+Choose admonition severity according to the risk described. Use `note` for neutral supplementary
+context and `warning` for unsupported workflows or possible silent loss. Do not leave risk
+information in a `note`.
+
+When a setting is not exposed as a charm config option, present manual edits to a charm-managed
+configuration file as a temporary stopgap in a `warning` admonition. Explain the current
+implementation behavior that makes the edit work, including any read-modify-write persistence, but
+do not present that behavior as a guarantee. Replace the stopgap with instructions for the charm
+config option when one becomes available.
 
 ## Prerequisites
 
 There are a couple prerequisites to contributing to Charmed HPC's documentation:
 
-* **GitHub Account:** The Charmed HPC project uses GitHub to host its documentation. You will need an active GitHub account to report issues and provide contributions. See [Creating an account on GitHub](https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github) for more details.
+* **GitHub Account:** The Charmed HPC project uses GitHub to host its documentation. You will need an active GitHub account to report issues and provide contributions. Go to [Creating an account on GitHub](https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github) for more details.
 
 * **Code of Conduct:** You must read and follow the Ubuntu [Code of Conduct](https://ubuntu.com/community/ethos/code-of-conduct) to contributed to Charmed HPC. Maintainers reserve the right to delete or remove any contributions that do not respect the Code of Conduct.
 
@@ -62,7 +85,7 @@ To run the tests:
 | `make vale`{l=shell} | Check for style guide compliance |
 | `npx commitlint --from <start-ID> --to <end-ID> --verbose`{l=shell} | Check for commitlint compliance from git commit ID `<start-ID>` to commit ID `<end-ID>`|
 
-For more information on setting up the tests locally, see [Run documentation checks](https://documentation.ubuntu.com/sphinx-stack/latest/how-to/run-documentation-checks/) within the Canonical Sphinx Stack documentation.
+For more information on setting up the tests locally, go to [Run documentation checks](https://documentation.ubuntu.com/sphinx-stack/latest/how-to/run-documentation-checks/) within the Canonical Sphinx Stack documentation.
 
 ### Test through GitHub
 
